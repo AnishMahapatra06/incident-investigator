@@ -1,4 +1,5 @@
 from contextlib import asynccontextmanager
+from typing import Literal
 
 from fastapi import FastAPI, HTTPException
 
@@ -39,4 +40,13 @@ def get_job(job_id: int) -> dict:
         job = db.execute("SELECT * FROM jobs WHERE id=%s", (job_id,)).fetchone()
     if not job:
         raise HTTPException(404, "unknown job")
+    return job
+
+@app.post("/jobs/{job_id}/decision/{decision}")
+def decide(job_id: int, decision: Literal["approved", "rejected"]) -> dict:
+    """Records the human decision. Nothing is executed on any server."""
+    with connect() as db:
+        job = db.execute("UPDATE jobs SET decision=%s WHERE id=%s AND diagnosis IS NOT NULL AND decision IS NULL RETURNING id, decision", (decision, job_id)).fetchone()
+    if not job:
+        raise HTTPException(409, "no diagnosis to decide on, or already decided")
     return job

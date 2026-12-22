@@ -51,10 +51,8 @@ async def investigate(job_id: int) -> dict:
 
     started = time.time()
     state = await graph.compile().ainvoke({"messages": [("user", f"Investigate job {job_id}.")]}, {"recursion_limit": 20})
-    for message in state["messages"]:
-        for call in getattr(message, "tool_calls", []):
-            print("tool:", call["name"])
-    diagnosis = state["diagnosis"] | {"seconds": round(time.time() - started, 1)}
+    steps = [call["name"] for m in state["messages"] for call in getattr(m, "tool_calls", [])]
+    diagnosis = state["diagnosis"] | {"steps": steps, "seconds": round(time.time() - started, 1)}
     with connect() as db:
         db.execute("ALTER TABLE jobs ADD COLUMN IF NOT EXISTS diagnosis JSONB")
         db.execute("UPDATE jobs SET diagnosis=%s WHERE id=%s", (Jsonb(diagnosis), job_id))

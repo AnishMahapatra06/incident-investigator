@@ -1,6 +1,9 @@
 """Takes job ids from Redis, runs both detectors, saves results to Postgres."""
+import asyncio
+
 from psycopg.types.json import Jsonb
 
+from app.agent import investigate
 from app.db import connect, init, queue
 from app.detector import detect
 from app.lstm import detect_lstm
@@ -15,6 +18,11 @@ def run(job_id: int) -> None:
             df = simulate(job["fault"], seed=job["seed"])
             result = {"zscore": detect(df), "lstm": detect_lstm(df)}
             db.execute("UPDATE jobs SET status='done', result=%s WHERE id=%s", (Jsonb(result), job_id))
+            if result["lstm"]:
+                try:
+                    asyncio.run(investigate(job_id))
+                except Exception as exc:
+                    db.execute("UPDATE jobs SET agent_error=%s WHERE id=%s", (str(exc)[:500], job_id))
         except Exception as exc:
             db.execute("UPDATE jobs SET status='failed', error=%s WHERE id=%s", (str(exc), job_id))
 

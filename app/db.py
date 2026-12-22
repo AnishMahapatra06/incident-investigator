@@ -16,3 +16,5 @@ def init() -> None:
             id SERIAL PRIMARY KEY, fault TEXT NOT NULL, seed INT NOT NULL,
             status TEXT NOT NULL DEFAULT 'queued', result JSONB, error TEXT,
             created_at TIMESTAMPTZ NOT NULL DEFAULT now())""")
+        for column in ("diagnosis JSONB", "agent_error TEXT", "decision TEXT"):
+            db.execute(f"ALTER TABLE jobs ADD COLUMN IF NOT EXISTS {column}")
