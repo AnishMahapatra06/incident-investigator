@@ -1,0 +1,8 @@
+fastapi
+uvicorn
+numpy
+pandas
+pytest
+torch
+psycopg[binary]
+redis
