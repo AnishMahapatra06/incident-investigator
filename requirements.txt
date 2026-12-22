@@ -6,3 +6,8 @@ pytest
 torch
 psycopg[binary]
 redis
+python-dotenv
+langgraph
+langchain-google-genai
+langchain-mcp-adapters
+mcp<2
