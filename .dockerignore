@@ -1,0 +1,6 @@
+.env
+.venv
+.git
+**/node_modules
+**/__pycache__
+model.pt

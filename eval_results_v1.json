@@ -1,0 +1,182 @@
+{
+ "bad_deploy|clear|200": {
+  "agent": "bad_deploy",
+  "rule": "bad_deploy",
+  "seconds": 14.6
+ },
+ "bad_deploy|clear|201": {
+  "agent": "bad_deploy",
+  "rule": "bad_deploy",
+  "seconds": 38.4
+ },
+ "bad_deploy|misleading|200": {
+  "agent": "bad_deploy",
+  "rule": "bad_deploy",
+  "seconds": 23.7
+ },
+ "bad_deploy|misleading|201": {
+  "agent": "bad_deploy",
+  "rule": "bad_deploy",
+  "seconds": 29.0
+ },
+ "bad_deploy|misleading|202": {
+  "agent": "bad_deploy",
+  "rule": "bad_deploy",
+  "seconds": 25.3
+ },
+ "bad_deploy|misleading|203": {
+  "agent": "bad_deploy",
+  "rule": "bad_deploy",
+  "seconds": 24.3
+ },
+ "bad_deploy|missing|200": {
+  "agent": "bad_deploy",
+  "rule": "bad_deploy",
+  "seconds": 21.9
+ },
+ "bad_deploy|missing|201": {
+  "agent": "bad_deploy",
+  "rule": "bad_deploy",
+  "seconds": 27.3
+ },
+ "bad_deploy|missing|202": {
+  "agent": "bad_deploy",
+  "rule": "bad_deploy",
+  "seconds": 18.7
+ },
+ "bad_deploy|missing|203": {
+  "agent": "bad_deploy",
+  "rule": "bad_deploy",
+  "seconds": 15.4
+ },
+ "memory_leak|clear|200": {
+  "agent": "memory_leak",
+  "rule": "memory_leak",
+  "seconds": 32.2
+ },
+ "memory_leak|clear|201": {
+  "agent": "memory_leak",
+  "rule": "memory_leak",
+  "seconds": 26.4
+ },
+ "memory_leak|clear|202": {
+  "agent": "memory_leak",
+  "rule": "memory_leak",
+  "seconds": 13.0
+ },
+ "memory_leak|clear|203": {
+  "agent": "memory_leak",
+  "rule": "memory_leak",
+  "seconds": 21.4
+ },
+ "memory_leak|misleading|201": {
+  "agent": "memory_leak",
+  "rule": "memory_leak",
+  "seconds": 21.4
+ },
+ "memory_leak|misleading|202": {
+  "agent": "memory_leak",
+  "rule": "memory_leak",
+  "seconds": 26.0
+ },
+ "memory_leak|misleading|203": {
+  "agent": "memory_leak",
+  "rule": "memory_leak",
+  "seconds": 11.3
+ },
+ "memory_leak|missing|200": {
+  "agent": "memory_leak",
+  "rule": "memory_leak",
+  "seconds": 51.3
+ },
+ "memory_leak|missing|201": {
+  "agent": "memory_leak",
+  "rule": "memory_leak",
+  "seconds": 17.1
+ },
+ "memory_leak|missing|202": {
+  "agent": "memory_leak",
+  "rule": "memory_leak",
+  "seconds": 16.6
+ },
+ "memory_leak|missing|203": {
+  "agent": "memory_leak",
+  "rule": "memory_leak",
+  "seconds": 19.5
+ },
+ "traffic_spike|clear|200": {
+  "agent": "traffic_spike",
+  "rule": "traffic_spike",
+  "seconds": 19.7
+ },
+ "traffic_spike|clear|201": {
+  "agent": "traffic_spike",
+  "rule": "traffic_spike",
+  "seconds": 32.9
+ },
+ "traffic_spike|clear|202": {
+  "agent": "traffic_spike",
+  "rule": "traffic_spike",
+  "seconds": 28.3
+ },
+ "traffic_spike|clear|203": {
+  "agent": "traffic_spike",
+  "rule": "traffic_spike",
+  "seconds": 44.1
+ },
+ "traffic_spike|misleading|200": {
+  "agent": "bad_deploy",
+  "rule": "traffic_spike",
+  "seconds": 24.1
+ },
+ "traffic_spike|misleading|201": {
+  "agent": "bad_deploy",
+  "rule": "traffic_spike",
+  "seconds": 17.6
+ },
+ "traffic_spike|misleading|202": {
+  "agent": "bad_deploy",
+  "rule": "traffic_spike",
+  "seconds": 19.3
+ },
+ "traffic_spike|misleading|203": {
+  "agent": "bad_deploy",
+  "rule": "traffic_spike",
+  "seconds": 14.5
+ },
+ "traffic_spike|missing|200": {
+  "agent": "traffic_spike",
+  "rule": "traffic_spike",
+  "seconds": 17.3
+ },
+ "traffic_spike|missing|201": {
+  "agent": "traffic_spike",
+  "rule": "traffic_spike",
+  "seconds": 24.1
+ },
+ "traffic_spike|missing|202": {
+  "agent": "traffic_spike",
+  "rule": "traffic_spike",
+  "seconds": 27.3
+ },
+ "traffic_spike|missing|203": {
+  "agent": "traffic_spike",
+  "rule": "traffic_spike",
+  "seconds": 19.2
+ },
+ "bad_deploy|clear|202": {
+  "agent": "bad_deploy",
+  "rule": "bad_deploy",
+  "seconds": 19.3
+ },
+ "bad_deploy|clear|203": {
+  "agent": "bad_deploy",
+  "rule": "bad_deploy",
+  "seconds": 40.2
+ },
+ "memory_leak|misleading|200": {
+  "agent": "bad_deploy",
+  "rule": "memory_leak",
+  "seconds": 18.5
+ }
+}

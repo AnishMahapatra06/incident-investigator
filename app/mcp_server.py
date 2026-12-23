@@ -39,14 +39,21 @@ def read_logs(job_id: int) -> list[str]:
     """Application log lines from the incident window."""
     job = load(job_id)
     t = job["incident"]["start"]
-    lines = ["INFO health check ok"] + LOGS[job["fault"]] + ["INFO nightly backup finished"]
+    clues = LOGS[job["fault"]]
+    if job["variant"] == "missing":
+        clues = []  # the telling log lines never arrived
+    elif job["variant"] == "misleading":
+        red_herring = "traffic_spike" if job["fault"] != "traffic_spike" else "memory_leak"
+        clues = clues[:1] + LOGS[red_herring][:1]
+    lines = ["INFO health check ok"] + clues + ["INFO nightly backup finished"]
     return [f"minute {t + 2 * i}: {line}" for i, line in enumerate(lines)]
 
 @mcp.tool()
 def recent_deploys(job_id: int) -> list[dict]:
     """Deployments before the incident."""
     job = load(job_id)
-    minute = job["incident"]["start"] - 2 if job["fault"] == "bad_deploy" else 60
+    suspicious = job["fault"] == "bad_deploy" or job["variant"] == "misleading"
+    minute = job["incident"]["start"] - 2 if suspicious else 60
     return [{"minute": minute, "service": "checkout-api", "change": "release v2.4"}]
 
 @mcp.tool()
