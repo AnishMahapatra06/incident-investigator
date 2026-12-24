@@ -1,4 +1,5 @@
 """36 incidents: 3 faults x 3 clue levels x 4 seeds. Safe to stop and rerun."""
+import os
 import asyncio
 import json
 import time
@@ -13,7 +14,7 @@ from app.lstm import detect_lstm
 from app.mcp_server import query_metrics
 from app.simulate import FAULTS, simulate
 
-OUT = Path("eval_results.json")
+OUT = Path(os.getenv("EVAL_OUT", "eval_results.json"))
 VARIANTS = ["clear", "misleading", "missing"]
 RULE = {"error_rate": "bad_deploy", "memory": "memory_leak", "cpu": "traffic_spike"}
 
@@ -36,7 +37,7 @@ init()
 done = json.loads(OUT.read_text()) if OUT.exists() else {}
 for fault in FAULTS:
     for variant in VARIANTS:
-        for seed in range(200, 204):
+        for seed in range(int(os.getenv("SEED_START", "200")), int(os.getenv("SEED_START", "200")) + 4):
             key = f"{fault}|{variant}|{seed}"
             if key in done:
                 continue

@@ -27,6 +27,9 @@ class State(MessagesState):
 
 PROMPT = "You investigate server incidents. Use the tools to check metrics, logs, deployments and runbooks. Base every claim on tool output. A deployment long before the incident is not evidence."
 
+if os.getenv("PROMPT_VERSION", "v2") == "v2":
+    PROMPT += " A recent deployment is only a suspect. Blame it only if the metrics and logs show what a bad release would cause, such as new errors or exceptions. First check which metrics moved most, and explain any that your cause does not account for."
+
 async def investigate(job_id: int) -> dict:
     client = MultiServerMCPClient({"incident": {"command": sys.executable, "args": ["-m", "app.mcp_server"], "transport": "stdio", "env": dict(os.environ)}})
     tools = await client.get_tools()
