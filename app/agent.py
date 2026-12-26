@@ -12,6 +12,7 @@ from langgraph.graph import END, START, MessagesState, StateGraph
 from langgraph.prebuilt import ToolNode, tools_condition
 from psycopg.types.json import Jsonb
 from pydantic import BaseModel
+from langchain_core.callbacks import UsageMetadataCallbackHandler
 
 from app.db import connect
 
@@ -53,9 +54,12 @@ async def investigate(job_id: int) -> dict:
     graph.add_edge("report", END)
 
     started = time.time()
-    state = await graph.compile().ainvoke({"messages": [("user", f"Investigate job {job_id}.")]}, {"recursion_limit": 20})
+    usage = UsageMetadataCallbackHandler()
+    state = await graph.compile().ainvoke({"messages": [("user", f"Investigate job {job_id}.")]}, {"recursion_limit": 20, "callbacks": [usage]})
     steps = [call["name"] for m in state["messages"] for call in getattr(m, "tool_calls", [])]
     diagnosis = state["diagnosis"] | {"steps": steps, "seconds": round(time.time() - started, 1)}
+    diagnosis["input_tokens"] = sum(u["input_tokens"] for u in usage.usage_metadata.values())
+    diagnosis["output_tokens"] = sum(u["output_tokens"] for u in usage.usage_metadata.values())
     with connect() as db:
         db.execute("ALTER TABLE jobs ADD COLUMN IF NOT EXISTS diagnosis JSONB")
         db.execute("UPDATE jobs SET diagnosis=%s WHERE id=%s", (Jsonb(diagnosis), job_id))

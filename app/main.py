@@ -1,3 +1,5 @@
+import os
+from datetime import date
 from contextlib import asynccontextmanager
 from typing import Literal
 
@@ -29,6 +31,11 @@ def scenario(fault: str, seed: int = 0) -> dict:
 def create_job(fault: str, seed: int = 0) -> dict:
     if fault not in FAULTS:
         raise HTTPException(404, "unknown scenario")
+    key = f"runs:{date.today()}"
+    count = queue.incr(key)
+    queue.expire(key, 86400)
+    if count > int(os.getenv("DAILY_RUN_LIMIT", "20")):
+        raise HTTPException(429, "Daily demo limit reached. Try again tomorrow.")
     with connect() as db:
         job = db.execute("INSERT INTO jobs (fault, seed) VALUES (%s, %s) RETURNING id", (fault, seed)).fetchone()
     queue.rpush("jobs", job["id"])
