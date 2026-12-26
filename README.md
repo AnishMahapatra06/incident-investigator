@@ -36,6 +36,19 @@ Median v2 diagnosis time: 18.6 s. Model: gemini-3.5-flash-lite. An earlier v1 ru
 
 Estimated cost: about $0.0026 per incident at paid-tier list prices (one run: 4,060 input and 539 output tokens; embeddings excluded).
 
+**Real data** (Server Machine Dataset, detection only, `smd.py`)
+
+| Machine | Detector | F1 | Events found | False-alarm episodes |
+|---|---|---|---|---|
+| 1-1 | z-score | 0.38 | 8/8 | 73 |
+| 1-1 | LSTM | 0.51 | 8/8 | 184 |
+| 2-1 | z-score | 0.18 | 12/13 | 79 |
+| 2-1 | LSTM | 0.13 | 12/13 | 77 |
+| 3-1 | z-score | 0.06 | 4/4 | 441 |
+| 3-1 | LSTM | 0.22 | 4/4 | 674 |
+
+F1 is point-wise, without point adjustment. Thresholds come from training data only. The LSTM is not clearly better, and false alarms are too high for real alerting. The live demo uses simulated data.
+
 ## What the results mean
 
 - A simple rule beats the agent here, because each fault moves a different metric and the misleading clues only affect logs and deploys.
