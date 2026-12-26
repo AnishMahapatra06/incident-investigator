@@ -1,6 +1,7 @@
 # Incident Investigator
 
 Detects anomalies in server metrics, has an LLM agent investigate the likely cause, and asks a human to approve or reject the proposed fix. All metrics, logs and deployments are **simulated**.
+**Live demo:** http://172.198.141.166 (limited to 20 runs a day)
 
 ![Dashboard](docs/dashboard.png)
 
