@@ -32,6 +32,8 @@ Detects anomalies in server metrics, has an LLM agent investigate the likely cau
 
 Median v2 diagnosis time: 18.6 s. Model: gemini-3.5-flash-lite. An earlier v1 run on seeds 200-203 scored 31/36.
 
+Estimated cost: about $0.0026 per incident at paid-tier list prices (one run: 4,060 input and 539 output tokens; embeddings excluded).
+
 ## What the results mean
 
 - A simple rule beats the agent here, because each fault moves a different metric and the misleading clues only affect logs and deploys.
